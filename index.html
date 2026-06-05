@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ZiferModss | Top Up Panel Pterodactyl</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="header-content">
+        <img src="https://szxennofficialid.qoupayid.xyz:3531/media/zifer.jpg" alt="ZiferModss" class="logo" onerror="this.src='https://via.placeholder.com/48'">
+        <div class="header-text">
+            <h1>ZiferModss <span>OFFICIAL</span></h1>
+            <p>Top Up Panel Pterodactyl • Instant • 24 Jam</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Alert Info -->
+    <div class="alert info">
+        <span>📢</span>
+        <div>
+            <strong>Ingin Top Up Lebih Mudah?</strong>
+            <p>Masukkan username panel kamu dengan benar!</p>
+        </div>
+    </div>
+
+    <!-- Card: Input Username -->
+    <div class="card">
+        <div class="card-title">
+            <div class="icon">👤</div>
+            Masukkan User ID Panel
+        </div>
+        <div class="input-group">
+            <label>Username Panel</label>
+            <input type="text" id="username" class="input-field" placeholder="Contoh: zifermodss" maxlength="20" autocomplete="off">
+            <div class="input-hint">
+                ⚠️ Untuk menemukan username panel, login ke pterodactyl lalu lihat di pojok kiri atas
+            </div>
+        </div>
+    </div>
+
+    <!-- Card: Pilih Paket RAM -->
+    <div class="card">
+        <div class="card-title">
+            <div class="icon">💾</div>
+            Pilih Paket RAM
+        </div>
+        <div class="package-grid" id="packageGrid">
+            <div class="loading-text">Memuat paket...</div>
+        </div>
+    </div>
+
+    <!-- Card: Detail Pesanan -->
+    <div class="card" id="orderDetail" style="display: none;">
+        <div class="card-title">
+            <div class="icon">📋</div>
+            Detail Pesanan
+        </div>
+        <div class="info-box">
+            <div class="info-row">
+                <span class="info-label">Total Pembayaran</span>
+                <span class="info-value" id="totalPayment">Rp0</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Paket</span>
+                <span class="info-value" id="packageName">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value" id="displayUsername">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Sistem Pembayaran</span>
+                <span class="info-value">QRIS (GRATIS Biaya Admin)</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Fee</span>
+                <span class="info-value">3%</span>
+            </div>
+        </div>
+        <button class="btn-primary" id="orderBtn" disabled>💎 Konfirmasi Pesanan</button>
+    </div>
+</div>
+
+<!-- Modal QRIS -->
+<div id="qrisModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>💳 Scan QRIS</h3>
+            <button class="modal-close" onclick="closeQRModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="timer-box">
+                <div class="timer-label">⏰ Selesaikan pembayaran sebelum waktu habis</div>
+                <div class="timer" id="timer">05:00</div>
+                <div class="timer-warning">Agar Pesanan Kamu Tidak Expired</div>
+            </div>
+            
+            <div class="qris-container">
+                <img id="qrisImage" class="qris-image" alt="QRIS Code">
+                <div class="qris-loading" id="qrisLoading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="qr-instruction">
+                <p>📱 Scan QRIS menggunakan:</p>
+                <p>ShopeePay, OVO, DANA, GoPay, LinkAja, dan transfer bank via QRIS</p>
+            </div>
+            
+            <div class="payment-status" id="paymentStatus">
+                <div class="status-pending">⏳ Menunggu Pembayaran...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Success -->
+<div id="successModal" class="modal success-modal">
+    <div class="modal-content success-content">
+        <div class="anime-container">
+            <img src="https://szxennofficialid.qoupayid.xyz:3531/media/anime.jpg" alt="Anime" class="anime-img" onerror="this.src='https://via.placeholder.com/150'">
+            <div class="floating-hearts">
+                <span>❤️</span>
+                <span>✨</span>
+                <span>🎉</span>
+                <span>💖</span>
+                <span>⭐</span>
+            </div>
+        </div>
+        <div class="success-message">
+            <h2>🎉 TERIMA KASIH! 🎉</h2>
+            <p>Pembayaran Anda telah berhasil!</p>
+            <p>Server panel sedang dibuat otomatis</p>
+            <div class="success-detail" id="successDetail"></div>
+        </div>
+        <button class="btn-primary" onclick="closeSuccessModal()">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
